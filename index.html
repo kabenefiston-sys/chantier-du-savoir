@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>Chantier du Savoir</title>
+    <meta name="description" content="Apprends le génie civil et le bâtiment chaque jour. 5 faits techniques + idées business RDC." />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#0a1428" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- iOS PWA: makes app installable as standalone fullscreen -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Chantier" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/icons/apple-touch-icon-120.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-touch-icon-152.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/icons/apple-touch-icon-167.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+
+    <!-- Fonts: Plus Jakarta Sans (refined sans, premium feel) + JetBrains Mono for numbers/technical -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+      /* Reset and base */
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+      html, body, #root {
+        height: 100%;
+        background: #0a1428;
+        overscroll-behavior: none;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+        color: #e2e8f0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        /* iOS safe areas */
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        background: #0a1428;
+      }
+      /* Prevent text selection on UI elements but allow on content */
+      button, .no-select { -webkit-user-select: none; user-select: none; }
+      /* Smooth scrolling on iOS */
+      .scroll { -webkit-overflow-scrolling: touch; }
+      /* Buttons: remove iOS default styling */
+      button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+      input, textarea { font-family: inherit; -webkit-appearance: none; appearance: none; }
+
+      /* Initial loader shown until React mounts */
+      .boot-loader {
+        position: fixed; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #0a1428 0%, #1a2f5a 100%);
+        z-index: 9999;
+      }
+      .boot-loader.hidden { opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+      .boot-mark {
+        width: 96px; height: 96px;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.6; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.05); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-loader" id="boot">
+        <img src="/icons/icon-192.png" class="boot-mark" alt="" />
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
